@@ -1,0 +1,14 @@
+#!/bin/bash
+#
+# config: 234 60
+# @brief: Add PS sensors to dump.
+#
+
+. "$DREPORT_INCLUDE"/functions
+
+file_name="ps-sensors.log"
+if [ -e "/usr/bin/fanctl" ]; then
+    desc="Power supply sensors"
+    command="/usr/bin/fanctl sensors -n ps"
+    add_cmd_output "$command" "$file_name" "$desc"
+fi
